@@ -1,4 +1,3 @@
-
 export const MENSAJES = {
     MENOR: "Menor de edad",
     ACTIVO: "Trabajando o estudiando",
@@ -16,19 +15,15 @@ export function parseEdad(texto) {
 
     const edad = Number(texto);
 
-    if (Number.isNaN(edad)) {
+    if (!Number.isFinite(edad)) {
         throw new Error(MENSAJES.NO_NUMERO);
     }
 
     return edad;
 }
 
-// Clasifica al usuario según su edad
-export function clasificarEdad(edad) {
-    if (typeof edad !== "number" || Number.isNaN(edad)) {
-        throw new Error(MENSAJES.NO_NUMERO);
-    }
-
+// Devuelve el tipo de usuario para una edad ya convertida a número
+function tipoSegunEdad(edad) {
     if (edad < 0) {
         throw new Error(MENSAJES.NO_POSITIVA);
     }
@@ -46,3 +41,17 @@ export function clasificarEdad(edad) {
     }
 }
 
+// Clasifica al usuario según el texto de edad introducido.
+// Muestra el resultado por consola y lo devuelve; si hay error,
+// lo muestra con console.error y devuelve null.
+export function clasificarEdad(texto) {
+    try {
+        const edad = parseEdad(texto);
+        const mensaje = tipoSegunEdad(edad);
+        console.log(mensaje);
+        return mensaje;
+    } catch (error) {
+        console.error(error.message);
+        return null;
+    }
+}
