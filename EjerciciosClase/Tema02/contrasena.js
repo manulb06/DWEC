@@ -31,7 +31,8 @@ export function clasificarPassword(password) {
     }
   }
   if (!cumple) noCumplidos++;
-
+  if(noCumplidos = 3) return MENSAJES.DEBIL;
+  break;
   // 4. Número
   cumple = false;
   for (const c of password) {
@@ -41,7 +42,8 @@ export function clasificarPassword(password) {
     }
   }
   if (!cumple) noCumplidos++;
-
+  if(noCumplidos = 3) return MENSAJES.DEBIL;
+  break;
   // 5. Carácter especial (ni letra ni número)
   cumple = false;
   for (const c of password) {
